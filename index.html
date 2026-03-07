@@ -23,7 +23,7 @@ body{
     padding:40px;
     border-radius:20px;
     box-shadow:0 10px 40px rgba(0,0,0,0.2);
-    max-width:500px;
+    max-width:520px;
     transition:0.6s;
 }
 
@@ -65,6 +65,7 @@ button:hover{
     font-weight:bold;
     line-height:1.6;
 }
+
 /* floating hearts */
 
 .heart{
@@ -130,12 +131,12 @@ Your strength, kindness and smile make my world brighter every day.
 /* typing animation */
 
 function typeMessage(text){
-    let i=0
-    const msg=document.getElementById("message")
+    let i = 0
+    const msg = document.getElementById("message")
 
     function typing(){
-        if(i<text.length){
-            msg.innerHTML+=text.charAt(i)
+        if(i < text.length){
+            msg.innerHTML += text.charAt(i)
             i++
             setTimeout(typing,40)
         }
@@ -149,26 +150,28 @@ function surprise(){
     document.getElementById("btn").style.display="none"
     document.getElementById("card").classList.add("active")
 
-    typeMessage(`Preeti you are the most important person in my life after my parents. 
-When you entered my life it started feeling complete. 
+    typeMessage(`Preeti, you are the most important person in my life after my parents.
 
-I don't care how others see you because I know the real you. 
-You are intelligent, kind-hearted, beautiful and incredibly strong.
+When you entered my life, it started feeling complete.
 
-Honestly you are exactly the kind of partner I always wanted.
+I don't care how others see you because I know the real you.
+You are intelligent, kind-hearted, beautiful, and incredibly strong.
+
+You are exactly the kind of partner I always wished for.
 Babu hai meri ❤️
 
 I love you the most.`)
+
     heartBurst()
 }
 
 /* floating hearts background */
 
 function createHeart(){
-    const heart=document.createElement("div")
+    const heart = document.createElement("div")
     heart.classList.add("heart")
     heart.innerHTML="❤️"
-    heart.style.left=Math.random()*100+"vw"
+    heart.style.left = Math.random()*100 + "vw"
 
     document.body.appendChild(heart)
 
@@ -177,13 +180,13 @@ function createHeart(){
 
 setInterval(createHeart,600)
 
-/* heart burst */
+/* heart burst animation */
 
 function heartBurst(){
 
     for(let i=0;i<25;i++){
 
-        const heart=document.createElement("div")
+        const heart = document.createElement("div")
         heart.classList.add("burst")
         heart.innerHTML="❤️"
 
@@ -207,5 +210,3 @@ function heartBurst(){
 
 </body>
 </html>
-
-
