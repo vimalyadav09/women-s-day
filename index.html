@@ -1,201 +1,440 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Happy Women's Day ❤️</title>
-
-<style>
-
-body{
-    margin:0;
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
-    font-family:Arial;
-    overflow:hidden;
-}
-
-.container{
-    text-align:center;
-    background:white;
-    padding:40px;
-    border-radius:20px;
-    box-shadow:0 10px 40px rgba(0,0,0,0.2);
-    max-width:500px;
-    transition:0.6s;
-}
-
-.container.active{
-    transform:scale(1.08);
-    box-shadow:0 0 40px #ff4d6d;
-}
-
-h1{
-    color:#ff4d6d;
-}
-
-p{
-    font-size:18px;
-    color:#444;
-}
-
-button{
-    margin-top:20px;
-    padding:12px 25px;
-    border:none;
-    border-radius:30px;
-    background:#ff4d6d;
-    color:white;
-    font-size:16px;
-    cursor:pointer;
-    transition:0.3s;
-}
-
-button:hover{
-    transform:scale(1.1);
-}
-
-#message{
-    margin-top:20px;
-    font-size:20px;
-    color:#ff4d6d;
-    min-height:40px;
-    font-weight:bold;
-}
-
-/* floating hearts */
-
-.heart{
-    position:absolute;
-    bottom:-50px;
-    font-size:25px;
-    color:#ff4d6d;
-    animation:floatUp 6s linear infinite;
-}
-
-@keyframes floatUp{
-    0%{
-        transform:translateY(0);
-        opacity:1;
-    }
-    100%{
-        transform:translateY(-100vh);
-        opacity:0;
-    }
-}
-
-/* burst hearts */
-
-.burst{
-    position:absolute;
-    font-size:25px;
-    animation:burst 1s forwards;
-}
-
-@keyframes burst{
-    0%{
-        transform:scale(0);
-        opacity:1;
-    }
-    100%{
-        transform:translate(var(--x),var(--y)) scale(1.5);
-        opacity:0;
-    }
-}
-
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy New Year 2027 &amp; Best of 2026 ✨</title>
+  <meta name="description" content="A midnight champagne celebration of our Best of 2026 memories and Happy New Year 2027 wishes, made with love.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
-
 <body>
+  <!-- Ambient Starlight & Fireworks Canvas -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
 
-<div class="container" id="card">
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand-btn" data-nav="home" aria-label="Go to Happy New Year Home">
+        <span class="brand-spark" aria-hidden="true">✦</span>
+        <span class="brand-text">2026 <span class="brand-arrow">→</span> 2027</span>
+      </button>
 
-<h1>Happy Women's Day ❤️</h1>
+      <nav class="main-nav" aria-label="New Year Pages">
+        <button type="button" class="nav-pill is-active" data-nav="home" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">🥂</span>
+          <span>New Year</span>
+        </button>
+        <button type="button" class="nav-pill" data-nav="memories">
+          <span class="nav-icon" aria-hidden="true">📸</span>
+          <span>Best of 2026</span>
+        </button>
+        <button type="button" class="nav-pill" data-nav="highlights">
+          <span class="nav-icon" aria-hidden="true">✨</span>
+          <span>2026 Wrapped</span>
+        </button>
+        <button type="button" class="nav-pill" data-nav="letter">
+          <span class="nav-icon" aria-hidden="true">💌</span>
+          <span>Love Letter</span>
+        </button>
+        <button type="button" class="nav-pill" data-nav="wishes">
+          <span class="nav-icon" aria-hidden="true">🏮</span>
+          <span>2027 Wishes</span>
+        </button>
+      </nav>
 
-<p>
-To the most amazing woman in my life.  
-Your strength, kindness and smile make my world brighter every day.
-</p>
+      <div class="header-controls">
+        <button type="button" id="toggle-motion-btn" class="icon-control-btn" title="Pause fireworks and sparkles">
+          <span id="motion-icon" aria-hidden="true">⏸</span>
+          <span id="motion-label" class="control-label">Pause Sky</span>
+        </button>
+        <button type="button" id="toggle-sound-btn" class="icon-control-btn" title="Play celebratory sparkle chimes">
+          <span id="sound-icon" aria-hidden="true">🔇</span>
+          <span id="sound-label" class="control-label">Chimes Off</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-<button id="btn" onclick="surprise()">Click for Surprise</button>
+  <main id="app-main" class="app-main">
+    <!-- ==================== PAGE 1: MIDNIGHT WELCOME ==================== -->
+    <section id="page-home" class="page-view is-active" data-page="home" aria-labelledby="home-heading">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="countdown-pill">Counting down to 2027 with you</span>
+          </div>
 
-<div id="message"></div>
+          <h1 id="home-heading" class="hero-title" tabindex="-1">
+            Happy New Year,
+            <span class="title-accent" id="gf-name-display">My Love</span>
+          </h1>
 
-</div>
+          <p class="hero-subtitle">
+            Goodbye <strong>2026</strong>, thank you for every laugh, late-night talk, and captured frame.
+            Here is to stepping into <strong>2027</strong> hand in hand — every page ahead is waiting for you to click and explore.
+          </p>
 
-<script>
+          <!-- Live NYE Countdown / 2027 Celebration Box -->
+          <div class="countdown-card" id="countdown-card" aria-live="polite">
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cd-hours">00</span>
+              <span class="countdown-lbl">Hours</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cd-minutes">00</span>
+              <span class="countdown-lbl">Minutes</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cd-seconds">00</span>
+              <span class="countdown-lbl">Seconds</span>
+            </div>
+            <div class="countdown-status" id="cd-status">Until Midnight ✨</div>
+          </div>
 
-/* typing animation */
+          <div class="hero-actions">
+            <button type="button" id="launch-fireworks-btn" class="btn-primary">
+              <span>Launch Midnight Fireworks</span>
+              <span aria-hidden="true">🎆</span>
+            </button>
+            <button type="button" class="btn-secondary" data-nav="memories">
+              <span>Open 27 Photos of 2026</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
 
-function typeMessage(text){
-    let i=0
-    const msg=document.getElementById("message")
+          <!-- Personalize Her Name -->
+          <form class="name-customizer" id="name-form">
+            <label for="gf-name-input" class="sr-only">Personalize her name</label>
+            <input id="gf-name-input" type="text" maxlength="28" placeholder="Personalize her name (e.g. My Queen)..." autocomplete="off">
+            <button type="submit" class="btn-ghost-sm">Save Name</button>
+          </form>
+        </div>
 
-    function typing(){
-        if(i<text.length){
-            msg.innerHTML+=text.charAt(i)
-            i++
-            setTimeout(typing,40)
-        }
-    }
+        <!-- Interactive Polaroid Stack -->
+        <div class="hero-stage">
+          <div class="polaroid-deck-wrap">
+            <button type="button" id="polaroid-deck-btn" class="polaroid-card-interactive" aria-label="Click to flip to the next 2026 photo">
+              <div class="polaroid-frame">
+                <img id="deck-photo" src="assests/WhatsApp%20Image%202026-12-31%20at%2011.42.32%20PM.jpeg" alt="Featured Best of 2026 memory">
+                <div class="polaroid-shine" aria-hidden="true"></div>
+              </div>
+              <div class="polaroid-meta">
+                <span class="polaroid-caption" id="deck-caption">My favorite smile of 2026 ✨</span>
+                <span class="polaroid-counter" id="deck-counter">1 / 27 • Tap photo to shuffle</span>
+              </div>
+            </button>
 
-    typing()
-}
+            <div class="deck-actions">
+              <button type="button" id="deck-prev-btn" class="circle-btn" aria-label="Previous featured photo">←</button>
+              <button type="button" id="deck-open-lightbox-btn" class="btn-ghost-sm">Zoom Photo 🔍</button>
+              <button type="button" id="deck-next-btn" class="circle-btn" aria-label="Next featured photo">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
 
-function surprise(){
+      <!-- Clickable Portal Cards to Other Pages -->
+      <section class="portals-section" aria-label="Explore interactive New Year chapters">
+        <div class="section-heading-row">
+          <h2>Choose a Chapter to Explore</h2>
+          <p>Click any card below to open a different interactive page</p>
+        </div>
 
-    document.getElementById("btn").style.display="none"
-    document.getElementById("card").classList.add("active")
+        <div class="portal-grid">
+          <button type="button" class="portal-card" data-nav="memories">
+            <span class="portal-badge">27 Photos</span>
+            <span class="portal-icon" aria-hidden="true">📸</span>
+            <h3>Best of 2026 Gallery</h3>
+            <p>Browse every photo from your album, filter moods, heart your favorites, and watch the story slideshow.</p>
+            <span class="portal-cta">Open Gallery →</span>
+          </button>
 
-    typeMessage("You are the most beautiful part of my life ❤️")
+          <button type="button" class="portal-card" data-nav="highlights">
+            <span class="portal-badge">Year in Review</span>
+            <span class="portal-icon" aria-hidden="true">🌟</span>
+            <h3>Our 2026 Wrapped</h3>
+            <p>Flip interactive milestone cards, check our 2026 love stats, and spin the surprise memory wheel.</p>
+            <span class="portal-cta">View Highlights →</span>
+          </button>
 
-    heartBurst()
-}
+          <button type="button" class="portal-card" data-nav="letter">
+            <span class="portal-badge">For Your Heart</span>
+            <span class="portal-icon" aria-hidden="true">💌</span>
+            <h3>Wax-Sealed Love Letter</h3>
+            <p>Break the golden seal to read your New Year letter and unlock 12 reasons 2026 was magic.</p>
+            <span class="portal-cta">Open Envelope →</span>
+          </button>
 
-/* floating hearts background */
+          <button type="button" class="portal-card" data-nav="wishes">
+            <span class="portal-badge">2027 Ahead</span>
+            <span class="portal-icon" aria-hidden="true">🏮</span>
+            <h3>2027 Wishes &amp; Lanterns</h3>
+            <p>Lock in our 2027 couple promises, launch your own glowing sky lanterns, and draw a love fortune.</p>
+            <span class="portal-cta">Make a Wish →</span>
+          </button>
+        </div>
+      </section>
+    </section>
 
-function createHeart(){
-    const heart=document.createElement("div")
-    heart.classList.add("heart")
-    heart.innerHTML="❤️"
-    heart.style.left=Math.random()*100+"vw"
+    <!-- ==================== PAGE 2: BEST OF 2026 GALLERY ==================== -->
+    <section id="page-memories" class="page-view" data-page="memories" hidden aria-labelledby="memories-heading">
+      <div class="page-banner">
+        <div>
+          <span class="page-kicker">Best of 2026 • Photo Vault</span>
+          <h1 id="memories-heading" tabindex="-1">Every Moment That Made 2026 Golden</h1>
+          <p class="page-lead">Click any photo to open it full-screen, tap ♥ to save your favorites, or switch to Story Slideshow.</p>
+        </div>
+        <div class="view-mode-switch" role="group" aria-label="Gallery view mode">
+          <button type="button" id="mode-grid-btn" class="mode-btn is-active" aria-pressed="true">Grid View</button>
+          <button type="button" id="mode-story-btn" class="mode-btn" aria-pressed="false">Story Slideshow</button>
+        </div>
+      </div>
 
-    document.body.appendChild(heart)
+      <!-- Category Filter Pills -->
+      <div class="filter-bar" role="tablist" aria-label="Filter 2026 photos by vibe">
+        <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">All 27 Moments</button>
+        <button type="button" class="filter-pill" data-filter="golden" role="tab" aria-selected="false">Golden Hours ✨</button>
+        <button type="button" class="filter-pill" data-filter="cozy" role="tab" aria-selected="false">Cozy &amp; Sweet 🥂</button>
+        <button type="button" class="filter-pill" data-filter="candid" role="tab" aria-selected="false">Candid Magic 💫</button>
+        <button type="button" class="filter-pill" data-filter="favorites" role="tab" aria-selected="false">Favorites ♥ <span id="fav-count-badge">0</span></button>
+      </div>
 
-    setTimeout(()=>heart.remove(),6000)
-}
+      <!-- Grid View -->
+      <div id="gallery-grid" class="gallery-grid"></div>
+      <div id="gallery-empty" class="empty-state" hidden>
+        <p>No favorites saved yet! Tap the ♥ button on any photo to add it to your favorites.</p>
+        <button type="button" class="btn-secondary" id="reset-filter-btn">Show All 27 Photos</button>
+      </div>
 
-setInterval(createHeart,600)
+      <!-- Story Slideshow View -->
+      <div id="story-player" class="story-player" hidden>
+        <div class="story-stage">
+          <button type="button" id="story-prev-btn" class="story-nav-btn" aria-label="Previous story slide">‹</button>
+          <figure class="story-figure">
+            <img id="story-image" src="" alt="">
+            <figcaption class="story-caption-bar">
+              <span id="story-tag" class="story-tag"></span>
+              <p id="story-caption"></p>
+              <span id="story-progress" class="story-progress"></span>
+            </figcaption>
+          </figure>
+          <button type="button" id="story-next-btn" class="story-nav-btn" aria-label="Next story slide">›</button>
+        </div>
+        <div class="story-controls">
+          <button type="button" id="story-autoplay-btn" class="btn-secondary">▶ Start Auto-Play</button>
+          <button type="button" id="story-fav-btn" class="btn-ghost-sm">♡ Favorite</button>
+          <button type="button" id="story-open-modal-btn" class="btn-ghost-sm">Full Screen 🔍</button>
+        </div>
+        <div id="story-thumbs" class="story-thumbs" role="region" aria-label="Story thumbnail strip" tabindex="0"></div>
+      </div>
+    </section>
 
-/* heart burst */
+    <!-- ==================== PAGE 3: 2026 WRAPPED HIGHLIGHTS ==================== -->
+    <section id="page-highlights" class="page-view" data-page="highlights" hidden aria-labelledby="highlights-heading">
+      <div class="page-banner">
+        <div>
+          <span class="page-kicker">Best of 2026 • Year in Review</span>
+          <h1 id="highlights-heading" tabindex="-1">Our 2026 Wrapped</h1>
+          <p class="page-lead">Click any highlight card to flip it open and reveal the story behind our favorite year.</p>
+        </div>
+        <button type="button" id="spin-memory-btn" class="btn-primary">
+          <span>Surprise 2026 Memory</span>
+          <span aria-hidden="true">🎲</span>
+        </button>
+      </div>
 
-function heartBurst(){
+      <!-- Animated Love Stats -->
+      <div class="stats-strip">
+        <div class="stat-tile">
+          <span class="stat-value">365</span>
+          <span class="stat-label">Days Choosing You</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-value">27</span>
+          <span class="stat-label">Treasured Photos</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-value">1,000+</span>
+          <span class="stat-label">Reasons You Made Me Smile</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-value">∞</span>
+          <span class="stat-label">More Memories in 2027</span>
+        </div>
+      </div>
 
-    for(let i=0;i<25;i++){
+      <!-- Surprise Memory Spotlight -->
+      <div id="memory-roulette-box" class="roulette-spotlight" hidden>
+        <div class="roulette-media">
+          <img id="roulette-img" src="" alt="">
+        </div>
+        <div class="roulette-content">
+          <span class="page-kicker">Random 2026 Treasure</span>
+          <h2 id="roulette-title">A Moment Worth Reliving</h2>
+          <p id="roulette-note"></p>
+          <div class="roulette-actions">
+            <button type="button" id="roulette-respin-btn" class="btn-secondary">Pick Another ✨</button>
+            <button type="button" id="roulette-zoom-btn" class="btn-ghost-sm">View Full Photo</button>
+          </div>
+        </div>
+      </div>
 
-        const heart=document.createElement("div")
-        heart.classList.add("burst")
-        heart.innerHTML="❤️"
+      <!-- Interactive Flip Cards -->
+      <div id="wrapped-cards-grid" class="wrapped-grid"></div>
+    </section>
 
-        heart.style.left="50%"
-        heart.style.top="50%"
+    <!-- ==================== PAGE 4: WAX-SEALED LOVE LETTER ==================== -->
+    <section id="page-letter" class="page-view" data-page="letter" hidden aria-labelledby="letter-heading">
+      <div class="page-banner">
+        <div>
+          <span class="page-kicker">Written at Midnight • 2026 → 2027</span>
+          <h1 id="letter-heading" tabindex="-1">A New Year Letter For You</h1>
+          <p class="page-lead">Tap the wax seal to open your letter, then unlock all 12 golden reasons below.</p>
+        </div>
+      </div>
 
-        const x=(Math.random()-0.5)*600+"px"
-        const y=(Math.random()-0.5)*600+"px"
+      <!-- Interactive Envelope -->
+      <div class="envelope-stage">
+        <div id="envelope-card" class="envelope-card">
+          <div id="envelope-closed" class="envelope-closed">
+            <div class="envelope-flap" aria-hidden="true"></div>
+            <div class="envelope-body">
+              <p class="envelope-to">For <span id="letter-recipient">My Favorite Person</span></p>
+              <p class="envelope-sub">Open before the clock strikes 2027</p>
+              <button type="button" id="break-seal-btn" class="wax-seal-btn" aria-label="Tap to break the wax seal and read the letter">
+                <span class="wax-seal-ring">2027</span>
+                <span class="wax-seal-prompt">Tap Wax Seal to Open ✨</span>
+              </button>
+            </div>
+          </div>
 
-        heart.style.setProperty("--x",x)
-        heart.style.setProperty("--y",y)
+          <article id="letter-paper" class="letter-paper" hidden aria-live="polite">
+            <div class="letter-header">
+              <span class="letter-date">December 31, 2026 • Midnight</span>
+              <button type="button" id="reveal-all-letter-btn" class="btn-ghost-sm">Show Full Letter</button>
+            </div>
+            <h2 class="letter-salutation">My Dearest <span id="letter-name-inline">Love</span>,</h2>
+            <div id="letter-typed-body" class="letter-body"></div>
+            <div id="letter-signature" class="letter-signature" hidden>
+              <p>Forever yours in 2027 and every year after,</p>
+              <p class="sig-script">Always Yours ♥</p>
+              <button type="button" id="reseal-letter-btn" class="btn-ghost-sm">Fold &amp; Reseal Envelope</button>
+            </div>
+          </article>
+        </div>
+      </div>
 
-        document.body.appendChild(heart)
+      <!-- 12 Reasons Interactive Grid -->
+      <div class="reasons-section">
+        <div class="section-heading-row">
+          <h2>12 Reasons I Loved 2026 With You</h2>
+          <p><span id="reasons-unlocked-count">0</span> / 12 unlocked — click each golden seal to reveal</p>
+        </div>
+        <div class="reasons-controls">
+          <button type="button" id="unlock-all-reasons-btn" class="btn-ghost-sm">Reveal All 12 ✨</button>
+        </div>
+        <div id="reasons-grid" class="reasons-grid"></div>
+      </div>
+    </section>
 
-        setTimeout(()=>heart.remove(),1000)
-    }
+    <!-- ==================== PAGE 5: 2027 WISHES & LANTERNS ==================== -->
+    <section id="page-wishes" class="page-view" data-page="wishes" hidden aria-labelledby="wishes-heading">
+      <div class="page-banner">
+        <div>
+          <span class="page-kicker">Hello 2027 • Future Us</span>
+          <h1 id="wishes-heading" tabindex="-1">Our 2027 Bucket List &amp; Sky Lanterns</h1>
+          <p class="page-lead">Click promises to lock them in together, or send your own glowing wish into the 2027 sky.</p>
+        </div>
+        <button type="button" id="draw-fortune-btn" class="btn-primary">
+          <span>Draw a 2027 Fortune</span>
+          <span aria-hidden="true">🔮</span>
+        </button>
+      </div>
 
-}
+      <!-- Fortune Jar Card -->
+      <div id="fortune-banner" class="fortune-banner" hidden aria-live="polite">
+        <span class="fortune-spark" aria-hidden="true">✨</span>
+        <div>
+          <span class="fortune-label">Your 2027 Love Fortune</span>
+          <p id="fortune-text" class="fortune-text"></p>
+        </div>
+        <button type="button" id="another-fortune-btn" class="btn-ghost-sm">Draw Another</button>
+      </div>
 
-</script>
+      <div class="wishes-layout">
+        <!-- Couple Promises Checklist -->
+        <div class="wishes-panel">
+          <div class="panel-header">
+            <h2>2027 Couple Promises</h2>
+            <span class="progress-pill"><span id="promises-done-count">0</span> / 8 Locked In</span>
+          </div>
+          <p class="panel-sub">Click any card to seal that promise for our new year.</p>
+          <div id="promises-list" class="promises-list"></div>
+        </div>
 
+        <!-- Sky Lantern Wishes -->
+        <div class="wishes-panel">
+          <div class="panel-header">
+            <h2>Release a 2027 Sky Lantern</h2>
+            <span class="progress-pill" id="lantern-count-pill">3 Floating</span>
+          </div>
+          <p class="panel-sub">Write a dream, date idea, or wish for 2027 and watch it glow.</p>
+
+          <form id="lantern-form" class="lantern-form">
+            <label for="lantern-input" class="sr-only">Write your 2027 wish</label>
+            <input id="lantern-input" type="text" maxlength="90" placeholder="e.g. A cozy sunset road trip together..." required>
+            <button type="submit" class="btn-primary">Send Lantern 🏮</button>
+          </form>
+
+          <div id="lantern-sky" class="lantern-sky" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native Top-Layer Photo Lightbox Dialog -->
+  <dialog id="photo-dialog" class="photo-dialog" aria-labelledby="dialog-caption">
+    <div class="dialog-shell">
+      <div class="dialog-topbar">
+        <span id="dialog-badge" class="dialog-badge">Best of 2026</span>
+        <div class="dialog-top-actions">
+          <button type="button" id="dialog-fav-btn" class="dialog-icon-btn" aria-label="Toggle favorite">♡ Favorite</button>
+          <button type="button" id="dialog-celebrate-btn" class="dialog-icon-btn" aria-label="Celebrate this memory">✨ Sparkle</button>
+          <button type="button" id="dialog-close-btn" class="dialog-close-btn" aria-label="Close photo viewer">✕</button>
+        </div>
+      </div>
+
+      <div class="dialog-stage">
+        <button type="button" id="dialog-prev-btn" class="dialog-nav-btn" aria-label="Previous photo">‹</button>
+        <img id="dialog-img" src="" alt="">
+        <button type="button" id="dialog-next-btn" class="dialog-nav-btn" aria-label="Next photo">›</button>
+      </div>
+
+      <div class="dialog-footer">
+        <p id="dialog-caption" class="dialog-caption"></p>
+        <span id="dialog-counter" class="dialog-counter"></span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Bottom Page Stepper -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Made with ♥ for New Year 2027 &amp; the Best of 2026</p>
+      <div class="footer-page-nav">
+        <button type="button" id="footer-prev-page" class="btn-ghost-sm">← Prev Page</button>
+        <button type="button" id="footer-next-page" class="btn-ghost-sm">Next Page →</button>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
